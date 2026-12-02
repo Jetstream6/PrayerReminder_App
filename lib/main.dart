@@ -62,7 +62,6 @@ class DatabaseHelper {
   static Database? _database;
   DatabaseHelper._init();
 
-  // أول 4 أحاديث هما الأصليين، لازم يفضلوا بنفس الترتيب
   static const List<Map<String, String>> _seedHadiths = [
     {
       'arabic': 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ',
@@ -192,7 +191,8 @@ class DatabaseHelper {
     );
   }
 
-  // حديث مختلف كل يوم: رقم اليوم في السنة % عدد الأحاديث
+  // A different hadith each day: Day number of the year % number of hadiths
+
   Future<Map?> getDailyHadith() async {
     final all = await getAllHadiths();
     if (all.isEmpty) return null;
@@ -346,7 +346,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
       'Isha': prayerTimes.isha,
     };
 
-    // أول وقت لسه ما جاش = الصلاة الجاية
+    // The first time hasn't come yet = the next prayer
     final now = DateTime.now();
     String? nextName;
     for (final e in times.entries) {
